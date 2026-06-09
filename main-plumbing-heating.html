@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Main Plumbing & Heating 2010 Ltd — 24/7 emergency plumbing and heating services in Melfort, Saskatchewan. Licensed technicians, fast response, residential & commercial.">
+<meta name="keywords" content="plumbing, heating, Melfort, Saskatchewan, emergency plumbing, furnace repair, gas line, 24/7">
+<title>Main Plumbing & Heating | Melfort, SK</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Barlow+Condensed:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+   DESIGN TOKENS
+   Palette: near-black (#0A0C0F), deep navy (#0D1420),
+   steel blue (#1A3A5C), electric blue accent (#2B7FFF),
+   ember orange (#FF6B2B), warm white (#E8EDF4)
+   Type: Barlow Condensed (display, impact headlines)
+         Inter (body, UI)
+   Signature: A pipe-flow cursor trail + the hero
+   uses a real animated SVG of flowing water/fire
+   instead of a stock video placeholder.
+============================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:    #07090C;
+  --navy:     #0D1420;
+  --steel:    #1A3A5C;
+  --blue:     #2B7FFF;
+  --blue-dim: #1A4FCC;
+  --ember:    #FF6B2B;
+  --ember-dim:#CC4A18;
+  --white:    #E8EDF4;
+  --white-dim:#8A9BB0;
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sharp:     cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+#cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--blue);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width .2s var(--ease-sharp), height .2s var(--ease-sharp),
+              background .2s, opacity .2s;
+  mix-blend-mode: screen;
+}
+#cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(43,127,255,.5);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width .4s var(--ease-cinematic), height .4s var(--ease-cinematic),
+              border-color .3s, transform .08s linear;
+}
+body:hover #cursor { opacity: 1; }
+a:hover ~ #cursor, button:hover ~ #cursor { width: 20px; height: 20px; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--blue-dim); border-radius: 2px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.4rem 5vw;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background .4s, backdrop-filter .4s, padding .4s;
+}
+nav.scrolled {
+  background: rgba(7,9,12,.88);
+  backdrop-filter: blur(20px);
+  padding: 1rem 5vw;
+  border-bottom: 1px solid rgba(43,127,255,.1);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: .75rem;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 38px; height: 38px;
+}
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: .04em;
+  color: var(--white);
+  line-height: 1.15;
+}
+.nav-logo-text span { color: var(--blue); }
+.nav-links {
+  display: flex; align-items: center; gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--white-dim);
+  text-decoration: none;
+  font-size: .85rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  transition: color .2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0; right: 100%;
+  height: 1px; background: var(--blue);
+  transition: right .3s var(--ease-cinematic);
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { right: 0; }
+.nav-cta {
+  background: var(--blue);
+  color: #fff !important;
+  padding: .5rem 1.25rem;
+  border-radius: 2px;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  transition: background .2s, box-shadow .2s, transform .2s !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover {
+  background: var(--blue-dim) !important;
+  box-shadow: 0 0 24px rgba(43,127,255,.5);
+  transform: translateY(-1px);
+}
+.nav-hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none;
+  padding: 4px;
+}
+.nav-hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--white); border-radius: 1px;
+  transition: transform .3s, opacity .3s;
+}
+
+/* ── HERO ── */
+#hero {
+  position: relative;
+  height: 100vh; min-height: 680px;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+.hero-canvas {
+  position: absolute; inset: 0;
+  z-index: 0;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(7,9,12,.92) 0%,
+    rgba(13,20,32,.75) 50%,
+    rgba(7,9,12,.88) 100%
+  );
+  z-index: 1;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 5vw;
+  padding-top: 80px;
+}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: .75rem;
+  margin-bottom: 1.5rem;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp .8s var(--ease-cinematic) .3s forwards;
+}
+.hero-eyebrow-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--ember);
+  box-shadow: 0 0 12px var(--ember);
+  animation: pulse 2s ease-in-out infinite;
+}
+.hero-eyebrow-text {
+  font-size: .75rem; font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--white-dim);
+}
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  opacity: 0; transform: translateY(30px);
+  animation: fadeUp .9s var(--ease-cinematic) .5s forwards;
+}
+.hero-headline em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--blue) 0%, #7BB8FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-headline .ember {
+  background: linear-gradient(135deg, var(--ember) 0%, #FFB38A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  max-width: 560px;
+  font-size: 1.1rem; color: var(--white-dim);
+  line-height: 1.65;
+  margin-bottom: 2.5rem;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp .8s var(--ease-cinematic) .75s forwards;
+}
+.hero-actions {
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp .8s var(--ease-cinematic) .95s forwards;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: var(--blue);
+  color: #fff;
+  padding: .9rem 2rem;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: .95rem;
+  letter-spacing: .04em;
+  text-decoration: none;
+  border: none; cursor: none;
+  position: relative; overflow: hidden;
+  transition: transform .25s var(--ease-cinematic),
+              box-shadow .25s;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.15), transparent);
+  opacity: 0;
+  transition: opacity .2s;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px rgba(43,127,255,.5);
+}
+.btn-primary:hover::before { opacity: 1; }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: transparent;
+  color: var(--white);
+  padding: .9rem 2rem;
+  border-radius: 2px;
+  font-weight: 600;
+  font-size: .95rem;
+  letter-spacing: .04em;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,.2);
+  cursor: none;
+  transition: border-color .2s, background .2s, transform .25s var(--ease-cinematic);
+}
+.btn-secondary:hover {
+  border-color: var(--blue);
+  background: rgba(43,127,255,.08);
+  transform: translateY(-2px);
+}
+.btn-ember {
+  background: var(--ember);
+}
+.btn-ember:hover {
+  box-shadow: 0 8px 40px rgba(255,107,43,.5);
+}
+.hero-stats {
+  position: absolute; bottom: 3rem; right: 5vw;
+  display: flex; gap: 3rem;
+  z-index: 2;
+  opacity: 0;
+  animation: fadeIn .8s var(--ease-cinematic) 1.4s forwards;
+}
+.hero-stat-item { text-align: right; }
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem; font-weight: 900;
+  letter-spacing: -.02em;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--white) 0%, var(--white-dim) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-stat-label {
+  font-size: .72rem; color: var(--white-dim);
+  text-transform: uppercase; letter-spacing: .12em;
+  margin-top: .25rem;
+}
+.hero-scroll-hint {
+  position: absolute; bottom: 3rem; left: 5vw;
+  z-index: 2;
+  display: flex; align-items: center; gap: .75rem;
+  opacity: 0;
+  animation: fadeIn .8s var(--ease-cinematic) 1.6s forwards;
+}
+.hero-scroll-line {
+  width: 40px; height: 1px;
+  background: linear-gradient(90deg, var(--blue), transparent);
+}
+.hero-scroll-text {
+  font-size: .7rem; color: var(--white-dim);
+  letter-spacing: .14em; text-transform: uppercase;
+}
+
+/* ── TRUST BAR ── */
+#trust {
+  background: var(--navy);
+  border-top: 1px solid rgba(43,127,255,.15);
+  border-bottom: 1px solid rgba(43,127,255,.15);
+  padding: 1.5rem 5vw;
+}
+.trust-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(43,127,255,.08);
+  border: 1px solid rgba(43,127,255,.08);
+}
+.trust-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+  transition: background .3s;
+}
+.trust-item:hover {
+  background: rgba(43,127,255,.06);
+}
+.trust-item::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--blue);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform .3s var(--ease-cinematic);
+}
+.trust-item:hover::before { transform: scaleY(1); }
+.trust-icon {
+  width: 36px; height: 36px;
+  flex-shrink: 0;
+  color: var(--blue);
+}
+.trust-text strong {
+  display: block;
+  font-size: .9rem; font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+}
+.trust-text small {
+  font-size: .75rem; color: var(--white-dim);
+}
+
+/* ── SECTION BASE ── */
+section { padding: 7rem 5vw; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-eyebrow {
+  font-size: .72rem; font-weight: 600;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: .75rem;
+  display: flex; align-items: center; gap: .6rem;
+}
+.section-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px; height: 1px;
+  background: var(--blue);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+  line-height: 1;
+  margin-bottom: 1.25rem;
+}
+.section-subtitle {
+  font-size: 1.05rem; color: var(--white-dim);
+  max-width: 520px; line-height: 1.7;
+}
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity .9s var(--ease-cinematic),
+              transform .9s var(--ease-cinematic);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left {
+  opacity: 0; transform: translateX(-40px);
+  transition: opacity .9s var(--ease-cinematic),
+              transform .9s var(--ease-cinematic);
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0; transform: translateX(40px);
+  transition: opacity .9s var(--ease-cinematic),
+              transform .9s var(--ease-cinematic);
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ── ABOUT ── */
+#about {
+  background: linear-gradient(180deg, var(--black) 0%, var(--navy) 100%);
+  position: relative;
+  overflow: hidden;
+}
+#about::before {
+  content: '';
+  position: absolute;
+  top: -40%; right: -20%;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(43,127,255,.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+}
+.about-visual {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  background: var(--steel);
+}
+.about-visual-inner {
+  width: 100%; height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.about-badge {
+  position: absolute;
+  bottom: 1.5rem; right: 1.5rem;
+  background: rgba(7,9,12,.9);
+  border: 1px solid rgba(43,127,255,.3);
+  backdrop-filter: blur(12px);
+  padding: 1rem 1.5rem;
+  border-radius: 4px;
+  text-align: center;
+  z-index: 2;
+}
+.about-badge-num {
+  font-family: var(--font-display);
+  font-size: 2.5rem; font-weight: 900;
+  color: var(--blue);
+  line-height: 1;
+}
+.about-badge-label {
+  font-size: .7rem; color: var(--white-dim);
+  text-transform: uppercase; letter-spacing: .1em;
+  margin-top: .25rem;
+}
+.about-features {
+  margin-top: 2.5rem;
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.about-feature {
+  display: flex; align-items: flex-start; gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 4px;
+  transition: border-color .3s, background .3s;
+}
+.about-feature:hover {
+  border-color: rgba(43,127,255,.3);
+  background: rgba(43,127,255,.04);
+}
+.about-feature-icon {
+  width: 20px; height: 20px;
+  color: var(--blue); flex-shrink: 0;
+  margin-top: 2px;
+}
+.about-feature-title {
+  font-weight: 700; font-size: .9rem;
+  margin-bottom: .2rem;
+}
+.about-feature-desc {
+  font-size: .82rem; color: var(--white-dim); line-height: 1.5;
+}
+
+/* ── SERVICES ── */
+#services { background: var(--black); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 4rem;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.05);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.service-card {
+  background: var(--black);
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: background .3s;
+  cursor: none;
+}
+.service-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(43,127,255,.06), transparent);
+  opacity: 0;
+  transition: opacity .4s;
+}
+.service-card:hover { background: rgba(13,20,32,.8); }
+.service-card:hover::after { opacity: 1; }
+.service-card-num {
+  font-family: var(--font-display);
+  font-size: 4rem; font-weight: 900;
+  color: rgba(43,127,255,.08);
+  line-height: 1;
+  margin-bottom: -.5rem;
+  transition: color .3s;
+  letter-spacing: -.02em;
+}
+.service-card:hover .service-card-num {
+  color: rgba(43,127,255,.15);
+}
+.service-card-icon {
+  width: 44px; height: 44px;
+  color: var(--blue);
+  margin-bottom: 1.25rem;
+  transition: transform .3s var(--ease-cinematic), color .3s;
+}
+.service-card:hover .service-card-icon {
+  transform: scale(1.15);
+  color: #7BB8FF;
+}
+.service-card-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem; font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  margin-bottom: .75rem;
+  line-height: 1.1;
+}
+.service-card-desc {
+  font-size: .85rem; color: var(--white-dim);
+  line-height: 1.65;
+}
+.service-card-arrow {
+  margin-top: 1.75rem;
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .78rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--blue);
+  transition: gap .3s;
+}
+.service-card:hover .service-card-arrow { gap: .8rem; }
+
+/* ── BEFORE/AFTER ── */
+#before-after {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--black) 100%);
+  position: relative;
+}
+.ba-wrapper {
+  margin-top: 4rem;
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 16/7;
+  user-select: none;
+  touch-action: none;
+  border: 1px solid rgba(43,127,255,.15);
+}
+.ba-before, .ba-after {
+  position: absolute; inset: 0;
+  overflow: hidden;
+}
+.ba-before-inner, .ba-after-inner {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.ba-after {
+  clip-path: inset(0 50% 0 0);
+  transition: clip-path .05s linear;
+}
+.ba-divider {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: rgba(255,255,255,.7);
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+  transition: left .05s linear;
+  box-shadow: 0 0 12px rgba(43,127,255,.8);
+}
+.ba-handle {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px; height: 48px;
+  background: rgba(7,9,12,.9);
+  border: 2px solid rgba(255,255,255,.6);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 11;
+  cursor: ew-resize;
+  transition: left .05s linear, border-color .2s, box-shadow .2s;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 20px rgba(43,127,255,.4);
+}
+.ba-handle:hover {
+  border-color: var(--blue);
+  box-shadow: 0 0 30px rgba(43,127,255,.7);
+}
+.ba-label {
+  position: absolute;
+  top: 1.25rem;
+  font-size: .7rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  background: rgba(7,9,12,.8);
+  backdrop-filter: blur(8px);
+  padding: .4rem .9rem;
+  border-radius: 2px;
+  z-index: 12;
+  pointer-events: none;
+}
+.ba-label-before { left: 1.25rem; color: var(--white-dim); border: 1px solid rgba(255,255,255,.15); }
+.ba-label-after  { right: 1.25rem; color: var(--blue); border: 1px solid rgba(43,127,255,.3); }
+
+/* ── TESTIMONIALS ── */
+#testimonials { background: var(--black); }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+.testimonial-card {
+  background: rgba(13,20,32,.6);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 4px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .3s, transform .3s var(--ease-cinematic),
+              box-shadow .3s;
+}
+.testimonial-card::before {
+  content: '"';
+  position: absolute;
+  top: -.5rem; right: 1.5rem;
+  font-size: 8rem; line-height: 1;
+  color: rgba(43,127,255,.06);
+  font-family: Georgia, serif;
+  pointer-events: none;
+}
+.testimonial-card:hover {
+  border-color: rgba(43,127,255,.25);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,.4);
+}
+.stars {
+  display: flex; gap: .2rem; margin-bottom: 1rem;
+}
+.star {
+  width: 14px; height: 14px;
+  fill: #FFB800; color: #FFB800;
+}
+.testimonial-text {
+  font-size: .9rem; color: var(--white-dim);
+  line-height: 1.75; margin-bottom: 1.5rem;
+  font-style: italic;
+}
+.testimonial-author {
+  display: flex; align-items: center; gap: .85rem;
+}
+.testimonial-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--steel);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800; font-size: 1rem;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+.testimonial-name {
+  font-weight: 700; font-size: .88rem;
+}
+.testimonial-location {
+  font-size: .75rem; color: var(--white-dim);
+}
+
+/* ── CONTACT ── */
+#contact {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--black) 100%);
+  position: relative;
+  overflow: hidden;
+}
+#contact::before {
+  content: '';
+  position: absolute;
+  bottom: -30%; left: -10%;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,107,43,.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: start;
+}
+.contact-info-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900; text-transform: uppercase;
+  line-height: 1; margin-bottom: 1.25rem;
+}
+.contact-info-desc {
+  color: var(--white-dim); line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+.contact-items { display: flex; flex-direction: column; gap: 1.25rem; }
+.contact-item {
+  display: flex; align-items: center; gap: 1rem;
+}
+.contact-item-icon {
+  width: 44px; height: 44px;
+  background: rgba(43,127,255,.1);
+  border: 1px solid rgba(43,127,255,.2);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background .2s, border-color .2s;
+}
+.contact-item:hover .contact-item-icon {
+  background: rgba(43,127,255,.18);
+  border-color: var(--blue);
+}
+.contact-item-icon svg { width: 20px; height: 20px; color: var(--blue); }
+.contact-item-label {
+  font-size: .72rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--white-dim);
+}
+.contact-item-value {
+  font-weight: 700; font-size: .95rem;
+  color: var(--white);
+}
+.contact-item-value a { color: inherit; text-decoration: none; }
+.contact-item-value a:hover { color: var(--blue); }
+.contact-form {
+  background: rgba(13,20,32,.6);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 6px;
+  padding: 2.5rem;
+}
+.form-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .04em;
+  margin-bottom: 1.75rem;
+}
+.form-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin-bottom: 1rem;
+}
+.form-group { margin-bottom: 1rem; }
+.form-group label {
+  display: block;
+  font-size: .72rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--white-dim); margin-bottom: .45rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 3px;
+  padding: .8rem 1rem;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: .9rem;
+  outline: none;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+  appearance: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--blue);
+  background: rgba(43,127,255,.06);
+  box-shadow: 0 0 0 3px rgba(43,127,255,.12);
+}
+.form-group textarea { resize: vertical; min-height: 110px; }
+.form-group select option { background: var(--navy); }
+.form-submit {
+  width: 100%;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 2px;
+  padding: 1rem;
+  font-family: var(--font-body);
+  font-size: .95rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+  cursor: none;
+  position: relative; overflow: hidden;
+  transition: background .2s, box-shadow .25s, transform .2s var(--ease-cinematic);
+}
+.form-submit::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.15), transparent);
+  opacity: 0; transition: opacity .2s;
+}
+.form-submit:hover {
+  background: var(--blue-dim);
+  box-shadow: 0 8px 32px rgba(43,127,255,.5);
+  transform: translateY(-1px);
+}
+.form-submit:hover::before { opacity: 1; }
+
+/* ── MAP ── */
+.map-wrapper {
+  margin-top: 2rem;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(43,127,255,.15);
+  height: 220px;
+}
+.map-wrapper iframe {
+  width: 100%; height: 100%;
+  border: none;
+  filter: grayscale(80%) invert(85%) hue-rotate(180deg) brightness(.85);
+  transition: filter .3s;
+}
+.map-wrapper:hover iframe { filter: grayscale(50%) invert(80%) hue-rotate(180deg) brightness(.9); }
+
+/* ── FOOTER ── */
+footer {
+  background: rgba(0,0,0,.8);
+  border-top: 1px solid rgba(255,255,255,.06);
+  padding: 3rem 5vw 2rem;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1.5rem;
+}
+.footer-brand {
+  display: flex; align-items: center; gap: .75rem;
+}
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 1rem; font-weight: 800;
+  letter-spacing: .04em;
+}
+.footer-brand-name span { color: var(--blue); }
+.footer-links { display: flex; gap: 1.5rem; list-style: none; }
+.footer-links a {
+  font-size: .8rem; color: var(--white-dim);
+  text-decoration: none; letter-spacing: .06em;
+  text-transform: uppercase;
+  transition: color .2s;
+}
+.footer-links a:hover { color: var(--white); }
+.footer-copy {
+  font-size: .75rem; color: rgba(138,155,176,.5);
+  width: 100%; text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,.04);
+  margin-top: 1.5rem;
+}
+
+/* ── STICKY CTA ── */
+#sticky-cta {
+  position: fixed;
+  bottom: 1.75rem; right: 1.75rem;
+  z-index: 200;
+  display: flex; flex-direction: column; gap: .6rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .4s, transform .4s var(--ease-cinematic);
+  pointer-events: none;
+}
+#sticky-cta.visible {
+  opacity: 1; transform: translateY(0);
+  pointer-events: all;
+}
+.sticky-btn {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .75rem 1.35rem;
+  border-radius: 2px;
+  font-weight: 700; font-size: .85rem;
+  letter-spacing: .04em;
+  text-decoration: none;
+  border: none; cursor: none;
+  white-space: nowrap;
+  position: relative; overflow: hidden;
+  transition: transform .2s var(--ease-cinematic), box-shadow .2s;
+}
+.sticky-call {
+  background: var(--ember);
+  color: #fff;
+}
+.sticky-call:hover {
+  transform: translateX(-4px);
+  box-shadow: 0 6px 24px rgba(255,107,43,.5);
+}
+.sticky-btn svg { width: 16px; height: 16px; }
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 8px var(--ember); transform: scale(1); }
+  50% { box-shadow: 0 0 18px var(--ember); transform: scale(1.3); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* ── MOBILE ── */
+@media (max-width: 900px) {
+  .trust-inner { grid-template-columns: 1fr 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .hero-stats { display: none; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .trust-inner { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  section { padding: 4.5rem 5vw; }
+  .ba-wrapper { aspect-ratio: 4/3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ── MOBILE NAV MENU ── */
+.mobile-nav {
+  position: fixed; inset: 0;
+  background: rgba(7,9,12,.97);
+  backdrop-filter: blur(20px);
+  z-index: 90;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 2rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s;
+}
+.mobile-nav.open { opacity: 1; pointer-events: all; }
+.mobile-nav a {
+  font-family: var(--font-display);
+  font-size: 2.5rem; font-weight: 900;
+  text-transform: uppercase; letter-spacing: .04em;
+  color: var(--white); text-decoration: none;
+  transition: color .2s;
+}
+.mobile-nav a:hover { color: var(--blue); }
+
+/* ── LOADING SCREEN ── */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--black);
+  z-index: 9000;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 1.5rem;
+  transition: opacity .6s var(--ease-cinematic),
+              transform .6s var(--ease-cinematic);
+}
+#loader.hidden {
+  opacity: 0;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem; font-weight: 900;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--white);
+}
+.loader-logo span { color: var(--blue); }
+.loader-bar {
+  width: 180px; height: 2px;
+  background: rgba(255,255,255,.08);
+  border-radius: 1px;
+  overflow: hidden;
+}
+.loader-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--ember));
+  width: 0;
+  border-radius: 1px;
+  animation: loaderFill 1.2s var(--ease-cinematic) forwards;
+}
+@keyframes loaderFill {
+  to { width: 100%; }
+}
+
+/* ── PIPE GLOW DIVIDER ── */
+.pipe-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(43,127,255,.3) 20%,
+    rgba(43,127,255,.6) 50%,
+    rgba(43,127,255,.3) 80%,
+    transparent 100%
+  );
+  position: relative;
+  overflow: visible;
+}
+.pipe-divider::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  width: 40%; height: 100%;
+  background: linear-gradient(90deg, var(--blue), transparent);
+  animation: pipeSweep 3s ease-in-out infinite;
+}
+@keyframes pipeSweep {
+  0% { left: -40%; }
+  100% { left: 140%; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">Main <span>Plumbing</span> & Heating</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Navigation">
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#testimonials" onclick="closeMobileNav()">Reviews</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+  <a href="tel:+13067522392" style="color:var(--ember)">+1 306-752-2392</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="#hero" class="nav-logo" aria-label="Main Plumbing & Heating homepage">
+    <svg class="nav-logo-icon" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="19" cy="19" r="18" stroke="#2B7FFF" stroke-width="1.2" fill="none" opacity=".3"/>
+      <path d="M10 24 C10 20 12 16 16 14 L16 10 L22 10 L22 14 C26 16 28 20 28 24" stroke="#2B7FFF" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <rect x="13" y="24" width="12" height="5" rx="1" fill="#2B7FFF" opacity=".8"/>
+      <circle cx="19" cy="14" r="2" fill="#FF6B2B"/>
+      <path d="M16 10 L16 8 L22 8 L22 10" stroke="#2B7FFF" stroke-width="1" fill="none"/>
+    </svg>
+    <div class="nav-logo-text">Main <span>Plumbing</span><br>&amp; Heating</div>
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#before-after">Our Work</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Get Estimate</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero" aria-label="Hero">
+  <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" aria-hidden="true">
+      <span class="hero-eyebrow-dot"></span>
+      <span class="hero-eyebrow-text">Melfort, Saskatchewan · Est. 2010</span>
+    </div>
+    <h1 class="hero-headline">
+      24/7&nbsp;<em>Plumbing</em><br>
+      &amp;&nbsp;<span class="ember">Heating</span><br>
+      You Can Rely&nbsp;On
+    </h1>
+    <p class="hero-sub">
+      Emergency repairs, heating systems, and expert plumbing services delivered with speed and precision. Fast, clean, professional — every time.
+    </p>
+    <div class="hero-actions">
+      <a href="tel:+13067522392" class="btn-primary btn-ember" aria-label="Call now for emergency service">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.19h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call Now — Emergency
+      </a>
+      <a href="#contact" class="btn-secondary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Free Estimate
+      </a>
+    </div>
+  </div>
+  <div class="hero-stats" aria-label="Quick facts">
+    <div class="hero-stat-item">
+      <div class="hero-stat-num" data-count="15">0</div>
+      <div class="hero-stat-label">Years Serving SK</div>
+    </div>
+    <div class="hero-stat-item">
+      <div class="hero-stat-num">24/7</div>
+      <div class="hero-stat-label">Emergency Response</div>
+    </div>
+    <div class="hero-stat-item">
+      <div class="hero-stat-num" data-count="500">0</div>
+      <div class="hero-stat-label">Jobs Completed</div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <div class="hero-scroll-line"></div>
+    <span class="hero-scroll-text">Scroll to explore</span>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div id="trust" role="region" aria-label="Trust indicators">
+  <div class="trust-inner">
+    <div class="trust-item reveal">
+      <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div class="trust-text">
+        <strong>Licensed &amp; Experienced</strong>
+        <small>Certified technicians, fully insured</small>
+      </div>
+    </div>
+    <div class="trust-item reveal" style="transition-delay:.1s">
+      <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <div class="trust-text">
+        <strong>24/7 Emergency Response</strong>
+        <small>No extra charge for after-hours calls</small>
+      </div>
+    </div>
+    <div class="trust-item reveal" style="transition-delay:.2s">
+      <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <div class="trust-text">
+        <strong>Fast Response Time</strong>
+        <small>On site when you need us most</small>
+      </div>
+    </div>
+    <div class="trust-item reveal" style="transition-delay:.3s">
+      <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      <div class="trust-text">
+        <strong>Residential &amp; Commercial</strong>
+        <small>Full-scope projects, any scale</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pipe-divider" aria-hidden="true"></div>
+
+<!-- ABOUT -->
+<section id="about" aria-labelledby="about-heading">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal-left">
+        <div class="about-visual-inner">
+          <canvas id="aboutCanvas" style="width:100%;height:100%;display:block;"></canvas>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num">15+</div>
+          <div class="about-badge-label">Years of Service</div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="section-eyebrow">Our Story</div>
+        <h2 class="section-title" id="about-heading">Built on Reliability.<br>Driven by Quality.</h2>
+        <p class="section-subtitle">
+          We provide professional plumbing and heating services with a focus on precision, safety, and long-term reliability. Every job is completed with attention to detail and respect for your time and property.
+        </p>
+        <div class="about-features">
+          <div class="about-feature">
+            <svg class="about-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <div>
+              <div class="about-feature-title">Licensed &amp; Fully Insured</div>
+              <div class="about-feature-desc">Every technician is certified and our work is backed by comprehensive liability coverage for your peace of mind.</div>
+            </div>
+          </div>
+          <div class="about-feature">
+            <svg class="about-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            <div>
+              <div class="about-feature-title">Zero-Mess Commitment</div>
+              <div class="about-feature-desc">We treat your home like our own. We clean up completely after every job — no exceptions.</div>
+            </div>
+          </div>
+          <div class="about-feature">
+            <svg class="about-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>
+              <div class="about-feature-title">Upfront Pricing</div>
+              <div class="about-feature-desc">Honest, transparent quotes before we start. No surprise charges, no hidden fees.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pipe-divider" aria-hidden="true"></div>
+
+<!-- SERVICES -->
+<section id="services" aria-labelledby="services-heading">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto 1rem">
+      <div class="section-eyebrow" style="justify-content:center">What We Do</div>
+      <h2 class="section-title" id="services-heading">Expert Services,<br>Every&nbsp;Time</h2>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-card-num">01</div>
+        <svg class="service-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12H2l10-10 10 10h-3"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 22V12h6v10"/></svg>
+        <h3 class="service-card-title">Emergency Plumbing Repairs</h3>
+        <p class="service-card-desc">Burst pipes, major leaks, and sudden failures — we respond fast, any time of day or night, to protect your property from further damage.</p>
+        <a href="#contact" class="service-card-arrow">Request Service <span>→</span></a>
+      </div>
+      <div class="service-card">
+        <div class="service-card-num">02</div>
+        <svg class="service-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 6h8M8 12h8M8 18h8M3 6h1M3 12h1M3 18h1"/><rect x="1" y="3" width="22" height="18" rx="2"/></svg>
+        <h3 class="service-card-title">Heating System Installation &amp; Repair</h3>
+        <p class="service-card-desc">Complete heating solutions from new system installation to diagnostics and repair — ensuring reliable warmth through Saskatchewan winters.</p>
+        <a href="#contact" class="service-card-arrow">Request Service <span>→</span></a>
+      </div>
+      <div class="service-card">
+        <div class="service-card-num">03</div>
+        <svg class="service-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2a10 10 0 0 0 0 20 3 3 0 0 0 0-6 3 3 0 0 1 0-6 10 10 0 0 0 0-8z"/></svg>
+        <h3 class="service-card-title">Furnace Service &amp; Maintenance</h3>
+        <p class="service-card-desc">Annual tune-ups, safety inspections, filter replacements, and troubleshooting to keep your furnace running efficiently all season long.</p>
+        <a href="#contact" class="service-card-arrow">Request Service <span>→</span></a>
+      </div>
+      <div class="service-card">
+        <div class="service-card-num">04</div>
+        <svg class="service-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <h3 class="service-card-title">Gas Line Installation</h3>
+        <p class="service-card-desc">Safe, code-compliant gas line installation and repairs for appliances, fireplaces, BBQ hookups, and commercial applications. Safety first, always.</p>
+        <a href="#contact" class="service-card-arrow">Request Service <span>→</span></a>
+      </div>
+      <div class="service-card">
+        <div class="service-card-num">05</div>
+        <svg class="service-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5H15.5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11H8.5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>
+        <h3 class="service-card-title">Preventative Maintenance</h3>
+        <p class="service-card-desc">Scheduled inspection programs for residential and commercial properties — catch small issues before they become expensive emergencies.</p>
+        <a href="#contact" class="service-card-arrow">Request Service <span>→</span></a>
+      </div>
+      <div class="service-card" style="background:rgba(43,127,255,.04);border-left:2px solid var(--blue);">
+        <div style="height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1rem;">
+          <div class="section-eyebrow" style="margin:0">Service Area</div>
+          <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:900;text-transform:uppercase;line-height:1.1;">
+            Melfort &amp;<br>Surrounding<br>Saskatchewan
+          </div>
+          <p style="font-size:.82rem;color:var(--white-dim);line-height:1.65;">
+            Serving Melfort and nearby communities. Call us and we'll confirm service to your area.
+          </p>
+          <a href="tel:+13067522392" class="btn-primary" style="margin-top:.5rem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.19h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +1 306-752-2392
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pipe-divider" aria-hidden="true"></div>
+
+<!-- BEFORE/AFTER -->
+<section id="before-after" aria-labelledby="ba-heading">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto">
+      <div class="section-eyebrow" style="justify-content:center">Our Work</div>
+      <h2 class="section-title" id="ba-heading">Precision You<br>Can See</h2>
+      <p class="section-subtitle" style="margin:0 auto">Drag the slider to see the transformation — before and after our team completes the job.</p>
+    </div>
+    <div class="ba-wrapper reveal" id="baWrapper" role="img" aria-label="Before and after comparison of plumbing work">
+      <canvas class="ba-before" id="baBeforeCanvas"></canvas>
+      <canvas class="ba-after"  id="baAfterCanvas"></canvas>
+      <div class="ba-label ba-label-before" aria-hidden="true">Before</div>
+      <div class="ba-label ba-label-after"  aria-hidden="true">After</div>
+      <div class="ba-divider" id="baDivider" aria-hidden="true">
+        <div class="ba-handle" id="baHandle" role="slider" aria-label="Comparison slider" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" tabindex="0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pipe-divider" aria-hidden="true"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" aria-labelledby="testimonials-heading">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto">
+      <div class="section-eyebrow" style="justify-content:center">Client Reviews</div>
+      <h2 class="section-title" id="testimonials-heading">Trusted by Melfort<br>Homeowners</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal" style="transition-delay:.0s">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial-text">"Pipe burst at 11 PM on a January night — these guys showed up within the hour. Fixed the problem completely, cleaned up after themselves, and it was priced fairly. I genuinely couldn't believe how professional they were."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">DM</div>
+          <div>
+            <div class="testimonial-name">Dave M.</div>
+            <div class="testimonial-location">Melfort, SK — Homeowner</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:.12s">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial-text">"Had our furnace serviced and a new hot water heater installed. The tech explained everything clearly, worked efficiently, and the whole job was done faster than quoted. This is the only plumbing company I'll call from now on."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">SR</div>
+          <div>
+            <div class="testimonial-name">Sandra R.</div>
+            <div class="testimonial-location">Melfort, SK — Property Manager</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:.24s">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial-text">"We use Main Plumbing for all our commercial properties. Consistent, reliable, and they always find a way to minimize disruption to our tenants. Their gas line work is exceptional — passed every inspection first try."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">TK</div>
+          <div>
+            <div class="testimonial-name">Tom K.</div>
+            <div class="testimonial-location">Melfort, SK — Commercial Client</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:.36s">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial-text">"Honest people doing excellent work. They diagnosed a problem two other companies missed, fixed it properly the first time, and charged less than the others quoted. Highly recommend — best in the area."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">LB</div>
+          <div>
+            <div class="testimonial-name">Linda B.</div>
+            <div class="testimonial-location">Melfort, SK — Homeowner</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:.48s">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testimonial-text">"Quick response to our heating emergency. Professional, courteous, got the heat back on in under two hours. Will absolutely use them again for our annual maintenance. Five stars without question."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">MH</div>
+          <div>
+            <div class="testimonial-name">Mike H.</div>
+            <div class="testimonial-location">Melfort, SK — Homeowner</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:.6s;background:rgba(43,127,255,.04);border-color:rgba(43,127,255,.2);">
+        <div style="height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.25rem;">
+          <div style="font-size:2.5rem;">⭐</div>
+          <div style="font-family:var(--font-display);font-size:2.2rem;font-weight:900;text-transform:uppercase;line-height:1.1;">5-Star<br>Rated</div>
+          <p style="font-size:.85rem;color:var(--white-dim);line-height:1.6;">Consistently rated 5 stars by homeowners and businesses across the Melfort area.</p>
+          <a href="tel:+13067522392" class="btn-primary">Join Our Happy Clients</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pipe-divider" aria-hidden="true"></div>
+
+<!-- CONTACT -->
+<section id="contact" aria-labelledby="contact-heading">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="reveal-left">
+        <div class="section-eyebrow">Get In Touch</div>
+        <h2 class="contact-info-title" id="contact-heading">Ready to Solve<br>Your Problem?</h2>
+        <p class="contact-info-desc">
+          Whether it's an emergency at midnight or a planned renovation, our team is ready. Reach out for a fast, free estimate or call us directly for immediate service.
+        </p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.19h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Phone / Emergency</div>
+              <div class="contact-item-value"><a href="tel:+13067522392">+1 306-752-2392</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Address</div>
+              <div class="contact-item-value">113 Macleod Ave E, Melfort, SK S0E 1A0</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Hours</div>
+              <div class="contact-item-value">24/7 Emergency · Mon–Fri 8am–6pm Regular</div>
+            </div>
+          </div>
+        </div>
+        <div class="map-wrapper">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2449.4!2d-104.6!3d52.86!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x52f6c2b6b6b6b6b6%3A0x0!2s113+Macleod+Ave+E%2C+Melfort%2C+SK!5e0!3m2!1sen!2sca!4v1"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Main Plumbing & Heating location map"
+            aria-label="Google Maps showing 113 Macleod Ave E, Melfort SK"
+          ></iframe>
+        </div>
+      </div>
+      <div class="contact-form reveal-right">
+        <div class="form-title">Request a Free Estimate</div>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" name="fname" placeholder="John" autocomplete="given-name" required>
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" name="lname" placeholder="Smith" autocomplete="family-name" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 306-000-0000" autocomplete="tel" required>
+          </div>
+          <div class="form-group">
+            <label for="service">Service Needed</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Select a service…</option>
+              <option value="emergency">Emergency Plumbing Repair</option>
+              <option value="heating">Heating System Installation / Repair</option>
+              <option value="furnace">Furnace Service &amp; Maintenance</option>
+              <option value="gas">Gas Line Installation</option>
+              <option value="maintenance">Preventative Maintenance</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Describe the Issue</label>
+            <textarea id="message" name="message" placeholder="Tell us what's going on…" required></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="submitBtn">
+            Send Request — We'll Call You Back
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-brand-name">Main <span>Plumbing</span> &amp; Heating 2010 Ltd</div>
+    </div>
+    <ul class="footer-links" role="list">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="tel:+13067522392">+1 306-752-2392</a></li>
+    </ul>
+    <div class="footer-copy">
+      © 2025 Main Plumbing &amp; Heating 2010 Ltd · 113 Macleod Ave E, Melfort, SK S0E 1A0 · Licensed &amp; Insured
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY CTA -->
+<div id="sticky-cta" role="complementary" aria-label="Quick contact">
+  <a href="tel:+13067522392" class="sticky-btn sticky-call" aria-label="Call +1 306-752-2392 now">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.19h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Call Now
+  </a>
+</div>
+
+<script>
+/* ============================================================
+   CINEMATIC JS — Main Plumbing & Heating
+============================================================ */
+
+/* ── LOADER ── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+    setTimeout(() => {
+      document.getElementById('loader').style.display = 'none';
+    }, 700);
+  }, 1400);
+});
+
+/* ── CURSOR ── */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx = -100, my = -100, rx = -100, ry = -100;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function animCursor() {
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+  rx += (mx - rx) * 0.14;
+  ry += (my - ry) * 0.14;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a, button, [role="slider"]').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px'; cursor.style.height = '20px';
+    ring.style.width = '52px'; ring.style.height = '52px';
+    ring.style.borderColor = 'rgba(43,127,255,.8)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px'; cursor.style.height = '12px';
+    ring.style.width = '36px'; ring.style.height = '36px';
+    ring.style.borderColor = 'rgba(43,127,255,.5)';
+  });
+});
+
+/* ── NAV SCROLL ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ── STICKY CTA ── */
+const stickyCta = document.getElementById('sticky-cta');
+window.addEventListener('scroll', () => {
+  stickyCta.classList.toggle('visible', window.scrollY > 500);
+}, { passive: true });
+
+/* ── HAMBURGER ── */
+const hamburger   = document.getElementById('hamburger');
+const mobileNav   = document.getElementById('mobileNav');
+let navOpen = false;
+hamburger.addEventListener('click', () => {
+  navOpen = !navOpen;
+  mobileNav.classList.toggle('open', navOpen);
+  hamburger.setAttribute('aria-expanded', navOpen);
+  const spans = hamburger.querySelectorAll('span');
+  if (navOpen) {
+    spans[0].style.transform = 'translateY(7px) rotate(45deg)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+  } else { closeMobileNav(); }
+});
+function closeMobileNav() {
+  navOpen = false;
+  mobileNav.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', false);
+  const spans = hamburger.querySelectorAll('span');
+  spans[0].style.transform = '';
+  spans[1].style.opacity = '';
+  spans[2].style.transform = '';
+}
+window.closeMobileNav = closeMobileNav;
+
+/* ── SCROLL REVEAL ── */
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObs.observe(el));
+
+/* ── COUNTER ANIMATION ── */
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = +el.dataset.count;
+    const suffix = target >= 500 ? '+' : '+';
+    let cur = 0;
+    const step = target / 50;
+    const t = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = Math.floor(cur) + suffix;
+      if (cur >= target) clearInterval(t);
+    }, 25);
+    counterObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+
+/* ── HERO CANVAS (Animated starfield + pipe network) ── */
+(function initHeroCanvas() {
+  const canvas = document.getElementById('heroCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], pipes = [];
+
+  function resize() {
+    W = canvas.width  = canvas.offsetWidth  || window.innerWidth;
+    H = canvas.height = canvas.offsetHeight || window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Stars
+  for (let i = 0; i < 120; i++) {
+    particles.push({
+      x: Math.random() * 9999, y: Math.random() * 9999,
+      r: Math.random() * 1.5 + .3,
+      a: Math.random(),
+      speed: Math.random() * .003 + .001
+    });
+  }
+
+  // Pipe segments
+  const pipeColors = ['rgba(43,127,255,', 'rgba(255,107,43,'];
+  for (let i = 0; i < 8; i++) {
+    const horiz = Math.random() > .5;
+    pipes.push({
+      x: Math.random() * 9999, y: Math.random() * 9999,
+      len: Math.random() * 200 + 80,
+      horiz,
+      color: pipeColors[Math.floor(Math.random() * pipeColors.length)],
+      alpha: Math.random() * .12 + .04,
+      progress: Math.random(),
+      speed: (Math.random() * .003 + .001) * (Math.random() > .5 ? 1 : -1)
+    });
+  }
+
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Background gradient
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#07090C');
+    grad.addColorStop(.6, '#0D1420');
+    grad.addColorStop(1, '#07090C');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Stars
+    particles.forEach(p => {
+      p.a += p.speed;
+      const alpha = (Math.sin(p.a) * .5 + .5) * .6 + .1;
+      ctx.beginPath();
+      ctx.arc(p.x % W, p.y % H, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(232,237,244,${alpha})`;
+      ctx.fill();
+    });
+
+    // Pipe network
+    pipes.forEach(p => {
+      p.progress += p.speed;
+      if (p.progress > 1) p.progress = 0;
+      if (p.progress < 0) p.progress = 1;
+
+      const px = p.x % W, py = p.y % H;
+      const x2 = p.horiz ? px + p.len : px;
+      const y2 = p.horiz ? py : py + p.len;
+
+      // Pipe base line
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(x2, y2);
+      ctx.strokeStyle = p.color + p.alpha * .4 + ')';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Flowing light dot
+      const fx = p.horiz ? px + p.len * p.progress : px;
+      const fy = p.horiz ? py : py + p.len * p.progress;
+      const grd = ctx.createRadialGradient(fx, fy, 0, fx, fy, 8);
+      grd.addColorStop(0, p.color + '0.6)');
+      grd.addColorStop(1, p.color + '0)');
+      ctx.beginPath();
+      ctx.arc(fx, fy, 8, 0, Math.PI * 2);
+      ctx.fillStyle = grd;
+      ctx.fill();
+    });
+
+    // Subtle vignette
+    const vig = ctx.createRadialGradient(W/2, H/2, H*.2, W/2, H/2, H*.9);
+    vig.addColorStop(0, 'rgba(7,9,12,0)');
+    vig.addColorStop(1, 'rgba(7,9,12,0.7)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    frame++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ── ABOUT CANVAS (Pipe schematic illustration) ── */
+(function initAboutCanvas() {
+  const canvas = document.getElementById('aboutCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width  = canvas.offsetWidth  || 400;
+    canvas.height = canvas.offsetHeight || 300;
+    draw();
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); });
+
+  let t = 0;
+  function draw() {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    // Background
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#0D1420');
+    bg.addColorStop(1, '#1A3A5C');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Grid
+    ctx.strokeStyle = 'rgba(43,127,255,0.08)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 30) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y < H; y += 30) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+
+    const cx = W / 2, cy = H / 2;
+    const s = Math.min(W, H) / 4;
+
+    // Outer ring
+    ctx.beginPath();
+    ctx.arc(cx, cy, s * 1.15, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(43,127,255,0.15)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Rotating dashed ring
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(t * .003);
+    ctx.beginPath();
+    ctx.arc(0, 0, s * 1.4, 0, Math.PI * 2);
+    ctx.setLineDash([8, 16]);
+    ctx.strokeStyle = 'rgba(43,127,255,0.12)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // Main pipe body
+    ctx.beginPath();
+    ctx.arc(cx, cy, s * .7, 0, Math.PI * 2);
+    const radGrad = ctx.createRadialGradient(cx - s*.2, cy - s*.2, 0, cx, cy, s*.7);
+    radGrad.addColorStop(0, 'rgba(43,127,255,0.3)');
+    radGrad.addColorStop(.5, 'rgba(26,58,92,0.6)');
+    radGrad.addColorStop(1, 'rgba(7,9,12,0.8)');
+    ctx.fillStyle = radGrad;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(43,127,255,0.4)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Inner ring
+    ctx.beginPath();
+    ctx.arc(cx, cy, s * .45, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(43,127,255,0.25)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Animated flame/core
+    const flameR = s * .22 + Math.sin(t * .05) * s * .03;
+    const flameGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, flameR);
+    flameGrad.addColorStop(0, 'rgba(255,107,43,0.9)');
+    flameGrad.addColorStop(.5, 'rgba(255,107,43,0.4)');
+    flameGrad.addColorStop(1, 'rgba(255,107,43,0)');
+    ctx.beginPath();
+    ctx.arc(cx, cy, flameR, 0, Math.PI * 2);
+    ctx.fillStyle = flameGrad;
+    ctx.fill();
+
+    // Pipe arms
+    const angles = [0, Math.PI/2, Math.PI, Math.PI*1.5];
+    angles.forEach((angle, i) => {
+      const ax = cx + Math.cos(angle) * s * .7;
+      const ay = cy + Math.sin(angle) * s * .7;
+      const bx = cx + Math.cos(angle) * s * 1.3;
+      const by = cy + Math.sin(angle) * s * 1.3;
+      ctx.beginPath();
+      ctx.moveTo(ax, ay); ctx.lineTo(bx, by);
+      ctx.strokeStyle = 'rgba(43,127,255,0.35)';
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(43,127,255,0.6)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Flowing particle on arm
+      const prog = ((t * .02 + i * .25) % 1);
+      const px = ax + (bx - ax) * prog;
+      const py = ay + (by - ay) * prog;
+      const pg = ctx.createRadialGradient(px, py, 0, px, py, 6);
+      pg.addColorStop(0, 'rgba(43,127,255,0.9)');
+      pg.addColorStop(1, 'rgba(43,127,255,0)');
+      ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2);
+      ctx.fillStyle = pg; ctx.fill();
+    });
+
+    // Center label
+    ctx.font = `bold ${s*.22}px 'Barlow Condensed', sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(232,237,244,0.9)';
+    ctx.fillText('MPH', cx, cy);
+
+    t++;
+    requestAnimationFrame(draw);
+  }
+})();
+
+/* ── BEFORE/AFTER SLIDER ── */
+(function initBA() {
+  const wrapper = document.getElementById('baWrapper');
+  const divider = document.getElementById('baDivider');
+  const handle  = document.getElementById('baHandle');
+  const afterEl = wrapper.querySelector('.ba-after');
+  const bcCanvas = document.getElementById('baBeforeCanvas');
+  const acCanvas = document.getElementById('baAfterCanvas');
+  if (!wrapper) return;
+
+  function drawBA(canvas, isAfter) {
+    const W = wrapper.offsetWidth || 800;
+    const H = wrapper.offsetHeight || 350;
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, W, H);
+
+    if (!isAfter) {
+      // BEFORE: rusty, worn look
+      ctx.fillStyle = '#1A1008'; ctx.fillRect(0, 0, W, H);
+      // Old pipe sketch
+      ctx.strokeStyle = 'rgba(180,100,40,0.6)'; ctx.lineWidth = 18; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(W*.1, H*.3); ctx.lineTo(W*.4, H*.3); ctx.lineTo(W*.4, H*.7); ctx.lineTo(W*.9, H*.7); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(W*.6, H*.1); ctx.lineTo(W*.6, H*.5); ctx.stroke();
+      // Rust spots
+      for (let i = 0; i < 12; i++) {
+        const rx = W*(.1 + Math.random()*.8), ry = H*(.1+Math.random()*.8);
+        ctx.beginPath(); ctx.arc(rx, ry, Math.random()*8+3, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(160,70,20,${Math.random()*.4+.1})`; ctx.fill();
+      }
+      // Leak drips
+      ctx.fillStyle = 'rgba(43,127,255,0.3)';
+      [[W*.4,H*.35],[W*.4,H*.42],[W*.4,H*.49]].forEach(([x,y]) => {
+        ctx.beginPath(); ctx.ellipse(x, y, 3, 6, 0, 0, Math.PI*2); ctx.fill();
+      });
+      // Label overlay
+      const bg = ctx.createLinearGradient(0, H*.6, 0, H);
+      bg.addColorStop(0,'rgba(26,16,8,0)'); bg.addColorStop(1,'rgba(26,16,8,0.9)');
+      ctx.fillStyle = bg; ctx.fillRect(0, H*.6, W, H*.4);
+      ctx.font = `bold ${Math.min(W,H)*.06}px 'Barlow Condensed', sans-serif`;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillStyle = 'rgba(232,237,244,0.7)';
+      ctx.fillText('Corroded · Leaking · Inefficient', W*.05, H*.95);
+    } else {
+      // AFTER: clean, professional
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0,'#07090C'); bg.addColorStop(1,'#0D1420');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+      // Clean pipes
+      ctx.strokeStyle = 'rgba(43,127,255,0.7)'; ctx.lineWidth = 16; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(W*.1, H*.3); ctx.lineTo(W*.4, H*.3); ctx.lineTo(W*.4, H*.7); ctx.lineTo(W*.9, H*.7); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(W*.1, H*.26); ctx.lineTo(W*.38, H*.26); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(W*.6, H*.1); ctx.lineTo(W*.6, H*.5); ctx.stroke();
+      // Shine highlight on pipe
+      ctx.strokeStyle = 'rgba(100,200,255,0.25)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(W*.1, H*.26); ctx.lineTo(W*.395, H*.26); ctx.lineTo(W*.395, H*.66); ctx.lineTo(W*.9, H*.66); ctx.stroke();
+      // Glow
+      const glowX = W*.6, glowY = H*.3;
+      const glow = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, 80);
+      glow.addColorStop(0,'rgba(43,127,255,0.25)'); glow.addColorStop(1,'rgba(43,127,255,0)');
+      ctx.fillStyle = glow; ctx.fillRect(glowX-80, glowY-80, 160, 160);
+      // Check mark
+      ctx.strokeStyle = 'rgba(43,255,120,0.7)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(W*.55, H*.25); ctx.lineTo(W*.58, H*.3); ctx.lineTo(W*.66, H*.18); ctx.stroke();
+      // Label
+      const lbg = ctx.createLinearGradient(0, H*.6, 0, H);
+      lbg.addColorStop(0,'rgba(7,9,12,0)'); lbg.addColorStop(1,'rgba(7,9,12,0.9)');
+      ctx.fillStyle = lbg; ctx.fillRect(0, H*.6, W, H*.4);
+      ctx.font = `bold ${Math.min(W,H)*.06}px 'Barlow Condensed', sans-serif`;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillStyle = 'rgba(43,127,255,0.9)';
+      ctx.fillText('New Install · Sealed · Efficient', W*.05, H*.95);
+    }
+  }
+
+  function renderBA() {
+    drawBA(bcCanvas, false);
+    drawBA(acCanvas, true);
+    bcCanvas.style.position = 'absolute';
+    bcCanvas.style.inset = '0';
+    bcCanvas.style.width = '100%';
+    bcCanvas.style.height = '100%';
+    acCanvas.style.position = 'absolute';
+    acCanvas.style.inset = '0';
+    acCanvas.style.width = '100%';
+    acCanvas.style.height = '100%';
+  }
+
+  const baObs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { renderBA(); baObs.disconnect(); }
+  }, { threshold: 0.1 });
+  baObs.observe(wrapper);
+  window.addEventListener('resize', () => { if (bcCanvas.width) renderBA(); });
+
+  let pct = 50;
+  function setPos(x) {
+    const rect = wrapper.getBoundingClientRect();
+    pct = Math.max(5, Math.min(95, ((x - rect.left) / rect.width) * 100));
+    divider.style.left = pct + '%';
+    handle.style.left  = pct + '%';
+    afterEl.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    handle.setAttribute('aria-valuenow', Math.round(pct));
+  }
+
+  let dragging = false;
+  handle.addEventListener('mousedown', e => { dragging = true; e.preventDefault(); });
+  window.addEventListener('mouseup',   () => { dragging = false; });
+  window.addEventListener('mousemove', e => { if (dragging) setPos(e.clientX); });
+
+  handle.addEventListener('touchstart', e => { dragging = true; e.preventDefault(); }, { passive: false });
+  window.addEventListener('touchend',   () => { dragging = false; });
+  window.addEventListener('touchmove',  e => { if (dragging) setPos(e.touches[0].clientX); }, { passive: true });
+
+  handle.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft')  setPos(wrapper.getBoundingClientRect().left + (pct - 5) / 100 * wrapper.offsetWidth);
+    if (e.key === 'ArrowRight') setPos(wrapper.getBoundingClientRect().left + (pct + 5) / 100 * wrapper.offsetWidth);
+  });
+})();
+
+/* ── CONTACT FORM ── */
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = '✓ Request Sent — We\'ll Be in Touch!';
+    btn.style.background = '#22c55e';
+    this.reset();
+    setTimeout(() => {
+      btn.textContent = 'Send Request — We\'ll Call You Back';
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 4000);
+  }, 1200);
+});
+
+/* ── SMOOTH ANCHOR SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
